@@ -1,0 +1,44 @@
+{
+  "post": {
+    "1": {
+      "id": 1,
+      "userId": 101,
+      "title": "Getting Started with Node.js",
+      "body": "Node.js is a powerful JavaScript runtime built on Chrome's V8 engine. It allows developers to build scalable server-side applications using JavaScript."
+    },
+    "2": {
+      "id": 2,
+      "userId": 102,
+      "title": "Understanding TypeScript Interfaces",
+      "body": "TypeScript interfaces help define the structure of objects, providing type safety and better code documentation. They're essential for building robust applications."
+    },
+    "3": {
+      "id": 3,
+      "userId": 101,
+      "title": "Firebase Realtime Database Tips",
+      "body": "Firebase Realtime Database is a cloud-hosted NoSQL database that lets you store and sync data in real-time. Perfect for building collaborative apps."
+    },
+    "4": {
+      "id": 4,
+      "userId": 103,
+      "title": "Express.js Best Practices",
+      "body": "Express is a minimal and flexible Node.js web application framework. Always use proper error handling middleware and organize routes efficiently."
+    },
+    "5": {
+      "id": 5,
+      "userId": 102,
+      "title": "REST API Design Principles",
+      "body": "RESTful APIs should follow standard HTTP methods, use proper status codes, and maintain stateless communication between client and server."
+    },
+    "6": {
+      "id": 6,
+      "userId": 104,
+      "title": "Async/Await in JavaScript"
+    },
+    "7": {
+      "id": 7,
+      "userId": 103,
+      "body": "Understanding how to structure your code with proper separation of concerns makes maintenance and testing much easier."
+    }
+  }
+}

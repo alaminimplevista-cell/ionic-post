@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { ApiEndpoint } from './endpoint';
 import { Observable } from 'rxjs';
-import { PostModel } from 'src/store/models/post.model';
+import { CreatePostBodyModel, PostModel, UpdatePostBodyModel } from 'src/store/models/post.model';
 import { environment } from 'src/environments/environment';
 import { PostTodoModel, TodoModel } from 'src/store/models/todo.model';
 
@@ -12,7 +12,6 @@ import { PostTodoModel, TodoModel } from 'src/store/models/todo.model';
 })
 export class HttpClientServiceTs {
   private httpClient = inject(HttpClient);
-  
   GetPosts=():Observable<PostModel[]>=>{
     return this.httpClient.get<PostModel[]>(ApiEndpoint.getPosts)
     
@@ -21,6 +20,16 @@ export class HttpClientServiceTs {
     return this.httpClient.get<PostModel>(`${ApiEndpoint.getPosts}/${postId}`)
     
   }
+  UpdatePost=(postId:string,postBody:UpdatePostBodyModel):Observable<PostModel>=>{
+    return this.httpClient.put<PostModel>(`${ApiEndpoint.getPosts}/${postId}`,postBody)
+  }
+  CreatePost=(postBody:CreatePostBodyModel):Observable<PostModel>=>{
+    return this.httpClient.post<PostModel>(`${ApiEndpoint.getPosts}`,postBody)
+  }
+  DeletePost=(postId:string):Observable<PostModel>=>{
+    return this.httpClient.delete<PostModel>(`${ApiEndpoint.getPosts}/${postId}`)
+  }
+
   GetAllTodos=():Observable<TodoModel[]>=>{
     return this.httpClient.get<TodoModel[]>(ApiEndpoint.todosUrl);
   }

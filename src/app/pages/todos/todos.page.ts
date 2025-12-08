@@ -20,6 +20,7 @@ import { TodoModel } from 'src/store/models/todo.model';
 import { HttpClientServiceTs } from 'src/app/http-service/http-client.service.ts';
 import { HeaderComponent } from "src/app/components/header/header.component";
 import { RouterModule } from '@angular/router';
+import { NavbarComponent } from "src/app/components/navbar/navbar.component";
 
 @Component({
   selector: 'app-todos',
@@ -43,7 +44,8 @@ import { RouterModule } from '@angular/router';
     IonInput,
     IonCheckbox,
     HeaderComponent,
-    RouterModule
+    RouterModule,
+    NavbarComponent
 ]
 })
 export class TodosPage implements OnInit {
@@ -95,7 +97,7 @@ export class TodosPage implements OnInit {
 
   handleSubmit() {
     if (this.createTodoFormGroup.valid) {
-      console.log('Form Value:', this.createTodoFormGroup.value);
+      
       const formValue = this.createTodoFormGroup.value;
       this.todoService.PostTodo(formValue).subscribe({
         next: (res) => {
