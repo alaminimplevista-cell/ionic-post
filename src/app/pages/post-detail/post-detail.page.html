@@ -1,0 +1,26 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>post-detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">post-detail</ion-title>
+    </ion-toolbar>
+  </ion-header>
+  @if(postDetailsLoading.value===true){
+    <p>Loading...</p>
+  }
+  @else if(postDetailsError.value!==null){
+    <p>{{postDetailsError.value}}</p>
+  }
+  @else{
+    <p>Id: {{post.value?.id}}</p>
+    <p>UserId: {{post.value?.userId}}</p>
+    <p>Titel: {{post.value?.title}}</p>
+    <p>Body: {{post.value?.body}}</p>
+  }
+
+</ion-content>

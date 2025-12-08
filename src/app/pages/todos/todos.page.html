@@ -1,0 +1,85 @@
+
+<app-header pageTitle="Todo"></app-header>
+
+<ion-content [fullscreen]="true">
+  <div class="ion-padding">
+    <ion-button expand="block" (click)="setOpen(true)">Create New Todo</ion-button>
+  </div>
+
+  <ion-modal [isOpen]="isModalOpen">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Create Todo</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="setOpen(false)">Close</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <form [formGroup]="createTodoFormGroup" (ngSubmit)="handleSubmit()">
+          
+          <ion-item>
+            <ion-input
+              type="number"
+              formControlName="userId"
+              label="User ID"
+              labelPlacement="floating"
+              placeholder="Enter User ID"
+              
+              >
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              type="text"
+              formControlName="title"
+              label="Title"
+              labelPlacement="floating"
+              placeholder="Enter Title">
+            </ion-input>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-checkbox formControlName="completed" slot="start"></ion-checkbox>
+            <ion-label>Completed</ion-label>
+          </ion-item>
+
+          <ion-button 
+            class="ion-margin-top"
+            expand="block" 
+            type="submit" 
+            [disabled]="!createTodoFormGroup.valid">
+            Create Todo
+          </ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  @if(todosLoading()) {
+    <div class="ion-padding ion-text-center">
+      <p>Loading...</p>
+    </div>
+  }
+  @else if(todosError()) {
+    <div class="ion-padding">
+      <p style="color: var(--ion-color-danger);">{{ todosError() }}</p>
+    </div>
+  }
+  @else {
+    @for(todo of allTodos | async; track todo.id) {
+      <ion-item [routerLink]="['/todo-details',todo.id]">
+        <ion-label>
+          <h3>{{ todo.id }}. {{ todo.title }}</h3>
+          <p>User ID: {{ todo.userId }}</p>
+        </ion-label>
+        <ion-badge slot="end" [color]="todo.completed ? 'success' : 'warning'">
+          {{ todo.completed ? 'Done' : 'Pending' }}
+        </ion-badge>
+      </ion-item>
+    }
+  }
+</ion-content>

@@ -1,0 +1,31 @@
+<app-header pageTitle="Posts"></app-header>
+<app-navbar></app-navbar>
+<ion-content [fullscreen]="true">
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Posts</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+  @for(post of posts | async; track post.id) {
+  <ion-card [routerLink]="['/post-details',post.id]">
+    <ion-card-content>
+      {{post.id}}.{{ post.title }}
+    </ion-card-content>
+  </ion-card>
+  }
+
+
+  @if(postsLoading | async) {
+  <p>Loading...</p>
+  }
+  @if(postsError|async){
+  <p>{{postsError.value}}</p>
+  }
+
+  <ion-infinite-scroll (ionInfinite)="loadMore($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

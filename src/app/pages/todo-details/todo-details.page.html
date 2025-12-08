@@ -1,0 +1,11 @@
+<app-header>Todo-Details</app-header>
+<app-navbar></app-navbar>
+
+<ion-content [fullscreen]="true">
+
+  @if(todo(); as todo){
+  <ion-title size="large">{{todo.title}}</ion-title>
+  <ion-badge>{{todo.completed}}</ion-badge>
+  }
+
+</ion-content>
