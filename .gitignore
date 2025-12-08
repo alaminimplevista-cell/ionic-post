@@ -68,3 +68,10 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+backend/src/config/firebaseConfig.ts
+backend/node_modules
+backend/firebase-service-account.json
+backend/.env
+.gitignore
+backend/.gitignore
