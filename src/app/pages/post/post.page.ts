@@ -33,6 +33,8 @@ import { NavbarComponent } from "src/app/components/navbar/navbar.component";
 import { capitalizeFirstAlphabetOfSentence } from 'src/app/utils/capitalizeFirstAlphabet';
 import { addIcons } from 'ionicons';
 import { add, trashOutline } from 'ionicons/icons';
+import { ToastController } from '@ionic/angular';
+import { presentToast } from 'src/app/utils/successToast';
 
 @Component({
   selector: 'app-post',
@@ -76,16 +78,16 @@ export class PostPage implements OnInit {
   postsLoading = new BehaviorSubject<boolean>(false);
   postsError = new BehaviorSubject<string | null>(null);
   createLoading = new BehaviorSubject<boolean>(false);
-  
+
   private currentPage = 1;
   private postsPerPage = 10;
 
   createFormGroup: FormGroup;
   @ViewChild(IonModal) modal!: IonModal;
 
-  constructor() {
+  constructor(private toastController:ToastController) {
     addIcons({ add, trashOutline });
-    
+
     this.createFormGroup = this.fb.group({
       userId: ['', Validators.required],
       title: ['', Validators.required],
@@ -143,7 +145,7 @@ export class PostPage implements OnInit {
   confirmCreate() {
     if (this.createFormGroup.valid && !this.createLoading.value) {
       this.createLoading.next(true);
-      
+
       const formValue = this.createFormGroup.value;
       const createBody = {
         userId: parseInt(formValue.userId),
@@ -161,6 +163,7 @@ export class PostPage implements OnInit {
         )
         .subscribe({
           next: (newPost) => {
+            presentToast(this.toastController,"Post Created Successfully")
             this.modal.dismiss(newPost, 'confirm');
             this.createFormGroup.reset();
             this.fetchPosts();
@@ -170,8 +173,10 @@ export class PostPage implements OnInit {
   }
 
   deletePost(postId: number, event: Event) {
+
+    event.preventDefault();
     event.stopPropagation();
-    
+    event.stopImmediatePropagation();
     if (confirm('Are you sure you want to delete this post?')) {
       this.postService.DeletePost(postId.toString())
         .pipe(
@@ -183,6 +188,7 @@ export class PostPage implements OnInit {
         .subscribe({
           next: () => {
             const updatedPosts = this.allPosts.value.filter(p => p.id !== postId);
+            presentToast(this.toastController,"Post Deleted Successfully")
             this.allPosts.next(updatedPosts);
             this.slicePosts();
           }

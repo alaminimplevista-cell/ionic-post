@@ -1,3 +1,4 @@
+import { ToastController } from '@ionic/angular';
 // post-detail.page.ts
 
 import { Component, inject, OnInit, ViewChild } from '@angular/core';
@@ -27,6 +28,7 @@ import { BehaviorSubject, catchError, EMPTY, finalize } from 'rxjs';
 import { HttpClientServiceTs } from 'src/app/http-service/http-client.service.ts';
 import { PostModel } from 'src/store/models/post.model';
 import { OverlayEventDetail } from '@ionic/core/components';
+import { presentToast } from 'src/app/utils/successToast';
 
 @Component({
   selector: 'app-post-detail',
@@ -72,7 +74,7 @@ export class PostDetailPage implements OnInit {
 
   @ViewChild(IonModal) modal!: IonModal;
 
-  constructor(private fb: FormBuilder) {
+  constructor(private fb: FormBuilder,private toastController:ToastController) {
     this.updateFormGroup = this.fb.group({
       userId: [{ value: '', disabled: true }, Validators.required],
       title: [''],
@@ -154,7 +156,7 @@ export class PostDetailPage implements OnInit {
         .subscribe({
           next: (updatedPost) => {
             const updatedPostData = Object.values(updatedPost)
-
+            presentToast(this.toastController,"Post Updated Successfully")
             this.post.next(updatedPostData[0]);
             this.modal.dismiss(updatedPost, 'confirm');
           }
